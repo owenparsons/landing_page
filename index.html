@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Tab</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            color: #2d2d2d;
+            line-height: 1.6;
+            padding: 2rem;
+            min-height: 100vh;
+            transition: background-color 0.5s ease;
+        }
+
+        /* Background color classes */
+        .bg-sage { background: linear-gradient(135deg, #c7d2cc 0%, #a8b5ae 100%); }
+        .bg-sand { background: linear-gradient(135deg, #e6ddd4 0%, #d4c4b8 100%); }
+        .bg-clay { background: linear-gradient(135deg, #dcc1b0 0%, #c9a88f 100%); }
+        .bg-stone { background: linear-gradient(135deg, #d8d3ce 0%, #beb8b2 100%); }
+        .bg-moss { background: linear-gradient(135deg, #b8c5b3 0%, #98aa92 100%); }
+        .bg-dust { background: linear-gradient(135deg, #e2d5c7 0%, #ccbfb1 100%); }
+        .bg-pebble { background: linear-gradient(135deg, #c8c3be 0%, #aca7a2 100%); }
+        .bg-fawn { background: linear-gradient(135deg, #dcc8b8 0%, #c4b0a0 100%); }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            border-bottom: 2px solid #8b7355;
+            padding-bottom: 1rem;
+            margin-bottom: 3rem;
+        }
+
+        h1 {
+            font-size: 2rem;
+            font-weight: 400;
+            color: #1a1a1a;
+            letter-spacing: 0.5px;
+        }
+
+        .subtitle {
+            font-size: 0.95rem;
+            color: #666;
+            margin-top: 0.25rem;
+            font-style: italic;
+        }
+
+        .main-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        @media (max-width: 900px) {
+            .main-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .category {
+            background: #fefefe;
+            border: 1px solid #d4d4d4;
+            padding: 1.5rem;
+            transition: all 0.2s ease;
+            counter-increment: section;
+            position: relative;
+        }
+
+        .category:hover {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            border-color: #8b7355;
+        }
+
+        .category h2 {
+            font-size: 1.1rem;
+            color: #8b7355;
+            margin-bottom: 1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .category h2::before {
+            content: counter(section, decimal-leading-zero) ". ";
+            color: #999;
+            font-weight: 400;
+        }
+
+        .links {
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+        }
+
+        .link {
+            color: #4a4a4a;
+            text-decoration: none;
+            padding: 0.5rem 0.75rem;
+            display: block;
+            transition: all 0.15s ease;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            font-size: 0.95rem;
+            border-left: 2px solid transparent;
+        }
+
+        .link:hover {
+            background: #f5f3f0;
+            color: #1a1a1a;
+            border-left-color: #8b7355;
+            padding-left: 1rem;
+        }
+
+        .link:visited {
+            color: #666;
+        }
+
+        .link:hover:visited {
+            color: #1a1a1a;
+        }
+
+        .footer-section {
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid #d4d4d4;
+        }
+
+        .quick-access {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .quick-group {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .quick-group h3 {
+            font-size: 0.9rem;
+            color: #8b7355;
+            margin-bottom: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: 600;
+        }
+
+        .quick-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .quick-link {
+            color: #666;
+            text-decoration: none;
+            font-size: 0.9rem;
+            padding: 0.25rem 0.5rem;
+            border: 1px solid #e0e0e0;
+            background: #fefefe;
+            transition: all 0.15s ease;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        .quick-link:hover {
+            border-color: #8b7355;
+            background: #f5f3f0;
+            color: #1a1a1a;
+        }
+
+        .timestamp {
+            text-align: right;
+            color: #555;
+            font-size: 0.85rem;
+            margin-top: 2rem;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 4rem;
+            color: #666;
+            font-style: italic;
+        }
+
+        .error {
+            background: #fff5f5;
+            border: 1px solid #ffcccc;
+            padding: 1rem;
+            margin: 2rem 0;
+            color: #cc0000;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1 id="main-title">Loading...</h1>
+            <div class="subtitle" id="main-subtitle"></div>
+        </header>
+
+        <div class="main-grid" id="main-grid">
+            <div class="loading">Loading bookmarks...</div>
+        </div>
+
+        <div class="footer-section" id="footer-section" style="display: none;">
+            <div class="quick-access" id="quick-access"></div>
+            <div class="timestamp" id="timestamp"></div>
+        </div>
+    </div>
+
+    <script>
+        // Random background color selection
+        const backgroundColors = [
+            'bg-sage', 'bg-sand', 'bg-clay', 'bg-stone',
+            'bg-moss', 'bg-dust', 'bg-pebble', 'bg-fawn'
+        ];
+        
+        function setRandomBackground() {
+            const randomColor = backgroundColors[Math.floor(Math.random() * backgroundColors.length)];
+            document.body.className = randomColor;
+        }
+        
+        setRandomBackground();
+
+        // Timestamp updater
+        function updateTimestamp() {
+            const now = new Date();
+            const options = { 
+                weekday: 'long', 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            };
+            document.getElementById('timestamp').textContent = now.toLocaleDateString('en-US', options);
+        }
+
+        // Load configuration from JSON file
+        async function loadConfig() {
+            try {
+                // Try to load config.json from the same directory
+                const response = await fetch('config.json');
+                if (!response.ok) {
+                    throw new Error('Config file not found');
+                }
+                const config = await response.json();
+                renderPage(config);
+            } catch (error) {
+                console.error('Error loading config:', error);
+                // Provide a default configuration as fallback
+                showError('Could not load config.json. Please ensure config.json is in the same directory as index.html');
+                loadDefaultConfig();
+            }
+        }
+
+        function showError(message) {
+            const mainGrid = document.getElementById('main-grid');
+            mainGrid.innerHTML = `<div class="error">${message}</div>`;
+        }
+
+        function renderPage(config) {
+            // Set title and subtitle
+            document.getElementById('main-title').textContent = config.title || 'Bookmarks';
+            document.getElementById('main-subtitle').textContent = config.subtitle || '';
+            document.title = config.title || 'New Tab';
+
+            // Render main categories
+            const mainGrid = document.getElementById('main-grid');
+            mainGrid.innerHTML = '';
+            
+            config.categories.forEach(category => {
+                const categoryDiv = document.createElement('div');
+                categoryDiv.className = 'category';
+                
+                const categoryHTML = `
+                    <h2>${category.name}</h2>
+                    <div class="links">
+                        ${category.links.map(link => 
+                            `<a href="${link.url}" class="link">${link.name}</a>`
+                        ).join('')}
+                    </div>
+                `;
+                
+                categoryDiv.innerHTML = categoryHTML;
+                mainGrid.appendChild(categoryDiv);
+            });
+
+            // Render footer quick access sections
+            if (config.quickAccess && config.quickAccess.length > 0) {
+                const footerSection = document.getElementById('footer-section');
+                footerSection.style.display = 'block';
+                
+                const quickAccessDiv = document.getElementById('quick-access');
+                quickAccessDiv.innerHTML = '';
+                
+                config.quickAccess.forEach(group => {
+                    const groupDiv = document.createElement('div');
+                    groupDiv.className = 'quick-group';
+                    
+                    const groupHTML = `
+                        <h3>${group.name}</h3>
+                        <div class="quick-links">
+                            ${group.links.map(link => 
+                                `<a href="${link.url}" class="quick-link">${link.name}</a>`
+                            ).join('')}
+                        </div>
+                    `;
+                    
+                    groupDiv.innerHTML = groupHTML;
+                    quickAccessDiv.appendChild(groupDiv);
+                });
+            }
+
+            // Start timestamp updates
+            updateTimestamp();
+            setInterval(updateTimestamp, 60000);
+        }
+
+        function loadDefaultConfig() {
+            // Fallback default configuration
+            const defaultConfig = {
+                "title": "Research & Reference Portal",
+                "subtitle": "Configure by creating a config.json file",
+                "categories": [
+                    {
+                        "name": "Getting Started",
+                        "links": [
+                            {"name": "Create config.json", "url": "#"},
+                            {"name": "See documentation", "url": "#"}
+                        ]
+                    }
+                ],
+                "quickAccess": []
+            };
+            renderPage(defaultConfig);
+        }
+
+        // Initialize the page
+        loadConfig();
+    </script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+{
+  "title": "Research & Reference Portal",
+  "subtitle": "A curated collection of frequently accessed resources",
+  "categories": [
+    {
+      "name": "Research & Writing",
+      "links": [
+        {"name": "Google Scholar", "url": "https://scholar.google.com"},
+        {"name": "arXiv", "url": "https://arxiv.org"},
+        {"name": "JSTOR", "url": "https://jstor.org"},
+        {"name": "PubMed", "url": "https://pubmed.ncbi.nlm.nih.gov"},
+        {"name": "Semantic Scholar", "url": "https://semanticscholar.org"},
+        {"name": "Zotero", "url": "https://zotero.org"}
+      ]
+    },
+    {
+      "name": "Professional Tools",
+      "links": [
+        {"name": "GitHub", "url": "https://github.com"},
+        {"name": "Overleaf", "url": "https://overleaf.com"},
+        {"name": "Gmail", "url": "https://mail.google.com"},
+        {"name": "Calendar", "url": "https://calendar.google.com"},
+        {"name": "Google Drive", "url": "https://drive.google.com"},
+        {"name": "Slack", "url": "https://slack.com"}
+      ]
+    },
+    {
+      "name": "Documentation",
+      "links": [
+        {"name": "MDN Web Docs", "url": "https://developer.mozilla.org"},
+        {"name": "Python Documentation", "url": "https://docs.python.org"},
+        {"name": "Stack Overflow", "url": "https://stackoverflow.com"},
+        {"name": "DevDocs", "url": "https://devdocs.io"},
+        {"name": "W3C Standards", "url": "https://www.w3.org"},
+        {"name": "Can I Use", "url": "https://caniuse.com"}
+      ]
+    },
+    {
+      "name": "News & Analysis",
+      "links": [
+        {"name": "Hacker News", "url": "https://news.ycombinator.com"},
+        {"name": "Ars Technica", "url": "https://arstechnica.com"},
+        {"name": "Nature", "url": "https://nature.com"},
+        {"name": "Science", "url": "https://science.org"},
+        {"name": "The Atlantic", "url": "https://theatlantic.com"},
+        {"name": "The Economist", "url": "https://economist.com"}
+      ]
+    },
+    {
+      "name": "Reference Materials",
+      "links": [
+        {"name": "Wikipedia", "url": "https://en.wikipedia.org"},
+        {"name": "Encyclopædia Britannica", "url": "https://britannica.com"},
+        {"name": "Stanford Encyclopedia", "url": "https://plato.stanford.edu"},
+        {"name": "Wolfram Alpha", "url": "https://wolframalpha.com"},
+        {"name": "Internet Archive", "url": "https://archive.org"},
+        {"name": "Library of Congress", "url": "https://loc.gov"}
+      ]
+    },
+    {
+      "name": "Technical Resources",
+      "links": [
+        {"name": "AWS Console", "url": "https://aws.amazon.com/console"},
+        {"name": "Google Cloud", "url": "https://console.cloud.google.com"},
+        {"name": "Vercel", "url": "https://vercel.com"},
+        {"name": "Netlify", "url": "https://netlify.com"},
+        {"name": "Docker Hub", "url": "https://docker.com"},
+        {"name": "npm Registry", "url": "https://npmjs.com"}
+      ]
+    }
+  ],
+  "quickAccess": [
+    {
+      "name": "Frequently Used",
+      "links": [
+        {"name": "Claude", "url": "https://claude.ai"},
+        {"name": "ChatGPT", "url": "https://chat.openai.com"},
+        {"name": "Colab", "url": "https://colab.research.google.com"},
+        {"name": "Jupyter", "url": "https://jupyter.org"}
+      ]
+    },
+    {
+      "name": "Universities",
+      "links": [
+        {"name": "MIT", "url": "https://mit.edu"},
+        {"name": "Stanford", "url": "https://stanford.edu"},
+        {"name": "Oxford", "url": "https://ox.ac.uk"},
+        {"name": "Cambridge", "url": "https://cam.ac.uk"}
+      ]
+    },
+    {
+      "name": "Utilities",
+      "links": [
+        {"name": "RegEx101", "url": "https://regex101.com"},
+        {"name": "JSON Lint", "url": "https://jsonlint.com"},
+        {"name": "Excalidraw", "url": "https://excalidraw.com"},
+        {"name": "TLDR", "url": "https://tldr.sh"}
+      ]
+    }
+  ]
+}
